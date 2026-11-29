@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buku Tamu Web3 - Base Sepolia</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <main class="container">
+    <!-- Hero / Wallet Card -->
+    <section class="card hero-card">
+      <div class="top-bar">
+        <select id="networkSelect" class="network-select" onchange="onNetworkChange()">
+          <option value="sepolia" selected>Ethereum Sepolia</option>
+          <option value="baseSepolia">Base Sepolia</option>
+        </select>
+        <span id="walletBadge" class="badge off">Belum Terhubung</span>
+      </div>
+
+      <h1>Buku Tamu Web3</h1>
+      <p class="sub">
+        Catat nama dan pesanmu secara permanen di blockchain melalui Smart Contract <code>BukuTamu.sol</code>.
+      </p>
+
+      <button id="connectBtn" class="btn-primary" onclick="connectWallet()">
+        Hubungkan MetaMask
+      </button>
+    </section>
+
+    <!-- Alamat Kontrak -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">1</span>
+        <h2>Alamat Smart Contract</h2>
+      </div>
+      <label for="contractInput">Tempel Contract Address (<code>0x...</code>) hasil deploy dari Remix</label>
+      <div class="inline-group">
+        <input id="contractInput" type="text" placeholder="0x1234...abcd" />
+        <button class="btn-secondary btn-inline" onclick="loadContractData()">Muat</button>
+      </div>
+    </section>
+
+    <!-- Data Blockchain -->
+    <section class="card">
+      <div class="row-between">
+        <div class="step-header" style="margin-bottom: 0;">
+          <span class="step-num">2</span>
+          <h2>Catatan di Blockchain</h2>
+        </div>
+        <button class="btn-ghost" onclick="loadContractData()">↻ Refresh</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <span class="stat-label">Total Tamu</span>
+          <strong id="totalTamuText" class="stat-value highlight">-</strong>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Nama Terakhir</span>
+          <strong id="namaTerakhirText" class="stat-value">-</strong>
+        </div>
+      </div>
+
+      <div class="message-box">
+        <span class="stat-label">Pesan Terakhir</span>
+        <p id="pesanTerakhirText" class="message-text">-</p>
+      </div>
+    </section>
+
+    <!-- Form Isi Buku Tamu -->
+    <section class="card">
+      <div class="step-header">
+        <span class="step-num">3</span>
+        <h2>Isi Buku Tamu</h2>
+      </div>
+
+      <label for="namaInput">Nama Kamu</label>
+      <input id="namaInput" type="text" placeholder="Contoh: Budi" />
+
+      <label for="pesanInput">Pesan</label>
+      <textarea id="pesanInput" rows="3" placeholder="Tulis pesanmu di blockchain..."></textarea>
+
+      <button id="submitBtn" class="btn-primary" onclick="kirimPesan()">
+        Kirim ke Blockchain
+      </button>
+      <div id="statusBox" class="status"></div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
