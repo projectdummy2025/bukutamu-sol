@@ -1,0 +1,10 @@
+{
+  "name": "bukutamu-web3",
+  "version": "1.0.0",
+  "description": "Web sederhana untuk berinteraksi dengan smart contract BukuTamu.sol",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
